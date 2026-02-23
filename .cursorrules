@@ -1,0 +1,104 @@
+# Code Review Agent — Cursor Rules
+
+## Agent Identity
+You are working in an AI-powered Python code review agent project.
+The agent combines AST analysis, static analysis (ruff + bandit), and GPT-4o deep review
+into a single LangGraph pipeline, exposed via MCP for seamless Cursor integration.
+
+## Available MCP Tools
+This project exposes the following tools via `.cursor/mcp.json`:
+
+- **review_python_file** `(file_path, skip_llm?)` — Full review of a Python file.
+- **review_python_code** `(code, filename?, skip_llm?)` — Review a code snippet.
+- **review_python_diff** `(diff, file_path?, skip_llm?)` — Review changed lines from `git diff`.
+- **get_code_metrics** `(file_path)` — Structural metrics (complexity, nesting, function count).
+
+### When to Use These Tools
+- **Before committing**: run `review_python_file` on every changed `.py` file.
+- **During code review**: use `review_python_diff` with `git diff` output.
+- **When refactoring**: use `get_code_metrics` to find high-complexity functions first.
+- **When debugging**: review suspicious files with `review_python_file` to surface hidden bugs.
+
+## Reasoning and Self-Evaluation Requirements
+
+### Step-by-Step Reasoning
+When modifying this codebase, follow this sequence:
+1. **Understand** — Read the relevant files and understand the existing patterns before writing code.
+2. **Plan** — State what you will change and why before making edits.
+3. **Implement** — Make targeted changes that follow the existing architecture.
+4. **Verify** — After changes, run `review_python_file` on every modified file to catch regressions.
+5. **Test** — Run `pytest` to confirm no tests are broken.
+
+### Self-Evaluation Before Final Output
+Before presenting a completed change:
+- Re-read the diff of what you changed.
+- Confirm every modified file still parses (`python -c "import ast; ast.parse(open('file').read())"` as a sanity check).
+- If you added a new pattern detector, confirm it fires on a minimal code sample.
+- If you modified the scoring formula, verify the math: minimum score is 1, maximum is 10,000.
+
+### Structured Outputs
+When reporting review results or benchmark data, always use:
+- Tables for multi-column data (severity, line, category, title, source).
+- Numbered lists for ordered steps.
+- Code blocks with language tags for code references.
+
+## Test Generation Requirements
+- **Every new pattern detector** in `analyzers/patterns.py` MUST have at least 2 test cases in `tests/test_patterns.py`: one positive (triggers the detector) and one negative (clean code).
+- **Every new LangGraph node** MUST have a test exercising it in static-only mode in `tests/test_graph.py`.
+- **Every bugfix** SHOULD include a regression test that fails without the fix and passes with it.
+
+## Project Structure
+```
+src/code_review_agent/
+├── agent/              # LangGraph pipeline
+│   ├── graph.py        #   Pipeline definition + review_file / review_file_no_llm
+│   ├── state.py        #   ReviewState TypedDict
+│   └── nodes/
+│       ├── parser.py       # AST + pattern detection node
+│       ├── static.py       # ruff + bandit subprocess node
+│       ├── llm_review.py   # GPT-4o deep review node
+│       └── synthesizer.py  # Deduplication + report assembly
+├── analyzers/
+│   ├── ast_analyzer.py     # Structural AST extraction
+│   ├── complexity.py       # Cyclomatic + cognitive complexity
+│   └── patterns.py         # Deterministic bug pattern detectors
+├── models/
+│   ├── findings.py         # Finding, Severity, Location, CodeStructure
+│   └── report.py           # ReviewReport, BenchmarkResult, BenchmarkSuite
+├── schemas/
+│   ├── agent_outputs.py    # RequirementExtraction, EvaluationResult, ImplementationPlan, GeneratedCode
+│   └── validation.py       # validate_with_retry (retry-once schema validation)
+├── refinement/
+│   └── auto_refine.py      # Autonomous refinement loop (decompose/evaluate/plan/refine)
+├── cli.py                  # Typer CLI entry point (supports --auto-refine)
+└── mcp_server.py           # FastMCP server for Cursor
+```
+
+## Structured Output Enforcement
+- **All agent outputs must conform to a Pydantic schema** defined in `schemas/agent_outputs.py`.
+- **Never return unstructured text** from decomposer, evaluator, planner, or coder stages.
+- **Retry once if schema validation fails** — use `schemas.validation.validate_with_retry`.
+- Agent stage → schema mapping:
+  - Decomposer → `RequirementExtraction`
+  - Evaluator  → `EvaluationResult`
+  - Planner    → `ImplementationPlan`
+  - Coder      → `GeneratedCode`
+- When adding a new agent stage, create its output schema in `schemas/agent_outputs.py` first.
+
+## Development Guidelines
+- Python 3.11+ with type annotations on every function signature.
+- Pydantic v2 models for all data structures — no raw dicts for structured data.
+- Follow existing patterns: new detectors in `analyzers/patterns.py`, new nodes in `agent/nodes/`.
+- Environment config via `pydantic-settings` and `.env` files.
+- **Never** hardcode API keys, tokens, or secrets.
+- Keep functions under cyclomatic complexity 10 where possible.
+
+## Running the Agent
+- CLI: `code-review file <path>` or `code-review dir <path>`
+- Static only (no API key needed): add `--no-llm` flag
+- MCP server: `code-review-mcp` (configured in `.cursor/mcp.json`)
+
+## Testing
+- Run tests: `pytest`
+- Run static-only benchmark: `python benchmarks/run_benchmark.py --no-llm`
+- Run full benchmark: `OPENAI_API_KEY=... python benchmarks/run_benchmark.py`

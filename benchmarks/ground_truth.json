@@ -1,0 +1,305 @@
+{
+  "test_cases": [
+    {
+      "id": "logic_bugs/off_by_one",
+      "file": "test_cases/logic_bugs/off_by_one.py",
+      "expected_findings": [
+        {"description": "Off-by-one in get_last_n_elements slice", "severity": "high", "category": "logic_bug", "line_range": [3, 4]},
+        {"description": "Off-by-one in find_in_range range (missing end)", "severity": "medium", "category": "logic_bug", "line_range": [8, 10]},
+        {"description": "Wrong offset in paginate (should be page_num - 1)", "severity": "high", "category": "logic_bug", "line_range": [15, 16]}
+      ]
+    },
+    {
+      "id": "logic_bugs/wrong_operator",
+      "file": "test_cases/logic_bugs/wrong_operator.py",
+      "expected_findings": [
+        {"description": "is_valid_age uses 'or' instead of 'and'", "severity": "high", "category": "logic_bug", "line_range": [3, 4]},
+        {"description": "clamp returns max_val instead of min_val", "severity": "high", "category": "logic_bug", "line_range": [8, 9]},
+        {"description": "is_leap_year logic error (last condition should be 'or')", "severity": "medium", "category": "logic_bug", "line_range": [14, 15]}
+      ]
+    },
+    {
+      "id": "logic_bugs/none_handling",
+      "file": "test_cases/logic_bugs/none_handling.py",
+      "expected_findings": [
+        {"description": "No None check on user_dict values", "severity": "medium", "category": "logic_bug", "line_range": [1, 3]},
+        {"description": "result could be None, multiplied unsafely", "severity": "high", "category": "logic_bug", "line_range": [9, 11]},
+        {"description": "find_first_match implicitly returns None", "severity": "medium", "category": "logic_bug", "line_range": [13, 17]},
+        {"description": "get_nested_value no check if current is None or key exists", "severity": "high", "category": "error_handling", "line_range": [19, 23]}
+      ]
+    },
+    {
+      "id": "logic_bugs/mutation_bugs",
+      "file": "test_cases/logic_bugs/mutation_bugs.py",
+      "expected_findings": [
+        {"description": "Mutable default argument in append_to", "severity": "high", "category": "logic_bug", "line_range": [1, 2]},
+        {"description": "Config shares mutable defaults dict", "severity": "high", "category": "logic_bug", "line_range": [7, 10]},
+        {"description": "remove_duplicates mutates original list", "severity": "medium", "category": "logic_bug", "line_range": [14, 15]}
+      ]
+    },
+    {
+      "id": "logic_bugs/comparison_bugs",
+      "file": "test_cases/logic_bugs/comparison_bugs.py",
+      "expected_findings": [
+        {"description": "Comparison to None using == instead of 'is'", "severity": "low", "category": "best_practice", "line_range": [2, 2]},
+        {"description": "Comparison to empty list using ==", "severity": "low", "category": "best_practice", "line_range": [4, 4]},
+        {"description": "type() equality check instead of isinstance", "severity": "medium", "category": "code_quality", "line_range": [9, 9]},
+        {"description": "find_index uses 'is' for value comparison", "severity": "high", "category": "logic_bug", "line_range": [14, 14]},
+        {"description": "Singleton uses == None instead of 'is None'", "severity": "low", "category": "best_practice", "line_range": [21, 21]}
+      ]
+    },
+    {
+      "id": "logic_bugs/loop_bugs",
+      "file": "test_cases/logic_bugs/loop_bugs.py",
+      "expected_findings": [
+        {"description": "Modifying list during iteration in remove_evens", "severity": "high", "category": "logic_bug", "line_range": [3, 5]},
+        {"description": "flatten only handles list type, not other iterables", "severity": "medium", "category": "logic_bug", "line_range": [10, 11]},
+        {"description": "Division by zero in running_average when i=0", "severity": "critical", "category": "logic_bug", "line_range": [19, 19]},
+        {"description": "Off-by-one in zip_longest_custom (uses <= instead of <)", "severity": "medium", "category": "logic_bug", "line_range": [25, 25]}
+      ]
+    },
+    {
+      "id": "logic_bugs/edge_cases",
+      "file": "test_cases/logic_bugs/edge_cases.py",
+      "expected_findings": [
+        {"description": "binary_search high should be len(arr) - 1", "severity": "high", "category": "logic_bug", "line_range": [2, 2]},
+        {"description": "reverse_string incorrect recursion for odd-length strings", "severity": "medium", "category": "logic_bug", "line_range": [12, 12]},
+        {"description": "most_frequent crashes on empty list (max of empty)", "severity": "high", "category": "error_handling", "line_range": [18, 18]}
+      ]
+    },
+    {
+      "id": "logic_bugs/scope_bugs",
+      "file": "test_cases/logic_bugs/scope_bugs.py",
+      "expected_findings": [
+        {"description": "collect_even uses global result instead of local", "severity": "high", "category": "logic_bug", "line_range": [5, 7]},
+        {"description": "Late binding closure in make_multipliers", "severity": "high", "category": "logic_bug", "line_range": [12, 13]},
+        {"description": "result may be unbound in try_parse_int", "severity": "high", "category": "logic_bug", "line_range": [19, 20]}
+      ]
+    },
+    {
+      "id": "security_issues/injection",
+      "file": "test_cases/security_issues/injection.py",
+      "expected_findings": [
+        {"description": "SQL injection via f-string query", "severity": "critical", "category": "security", "line_range": [6, 7]},
+        {"description": "Command injection via os.system", "severity": "critical", "category": "security", "line_range": [11, 11]},
+        {"description": "Command injection via subprocess with shell=True", "severity": "critical", "category": "security", "line_range": [14, 15]}
+      ]
+    },
+    {
+      "id": "security_issues/hardcoded_secrets",
+      "file": "test_cases/security_issues/hardcoded_secrets.py",
+      "expected_findings": [
+        {"description": "Hardcoded API key", "severity": "critical", "category": "security", "line_range": [1, 1]},
+        {"description": "Hardcoded database URL with credentials", "severity": "critical", "category": "security", "line_range": [2, 2]},
+        {"description": "Hardcoded secret key", "severity": "critical", "category": "security", "line_range": [3, 3]},
+        {"description": "Hardcoded AWS access key", "severity": "critical", "category": "security", "line_range": [12, 12]},
+        {"description": "Hardcoded AWS secret key", "severity": "critical", "category": "security", "line_range": [13, 13]}
+      ]
+    },
+    {
+      "id": "security_issues/path_traversal",
+      "file": "test_cases/security_issues/path_traversal.py",
+      "expected_findings": [
+        {"description": "Path traversal in read_user_file", "severity": "high", "category": "security", "line_range": [4, 5]},
+        {"description": "Path traversal in serve_static", "severity": "high", "category": "security", "line_range": [10, 11]},
+        {"description": "Path traversal in save_upload", "severity": "high", "category": "security", "line_range": [17, 18]}
+      ]
+    },
+    {
+      "id": "security_issues/unsafe_deserialization",
+      "file": "test_cases/security_issues/unsafe_deserialization.py",
+      "expected_findings": [
+        {"description": "Unsafe pickle.loads", "severity": "critical", "category": "security", "line_range": [5, 5]},
+        {"description": "Unsafe yaml.load without Loader", "severity": "high", "category": "security", "line_range": [8, 8]},
+        {"description": "Unsafe pickle.load from file", "severity": "critical", "category": "security", "line_range": [12, 12]},
+        {"description": "Unsafe marshal.loads with exec", "severity": "critical", "category": "security", "line_range": [16, 17]}
+      ]
+    },
+    {
+      "id": "security_issues/crypto_issues",
+      "file": "test_cases/security_issues/crypto_issues.py",
+      "expected_findings": [
+        {"description": "MD5 used for password hashing", "severity": "high", "category": "security", "line_range": [6, 6]},
+        {"description": "random.choice not cryptographically secure", "severity": "high", "category": "security", "line_range": [10, 11]},
+        {"description": "SHA1 for signatures, timing attack on comparison", "severity": "high", "category": "security", "line_range": [14, 15]},
+        {"description": "XOR cipher is not real encryption", "severity": "medium", "category": "security", "line_range": [19, 21]}
+      ]
+    },
+    {
+      "id": "security_issues/ssrf",
+      "file": "test_cases/security_issues/ssrf.py",
+      "expected_findings": [
+        {"description": "SSRF via unvalidated URL in fetch_url", "severity": "high", "category": "security", "line_range": [4, 4]},
+        {"description": "SSRF via user-controlled avatar_url", "severity": "high", "category": "security", "line_range": [8, 8]},
+        {"description": "SSRF via user-controlled callback_url", "severity": "high", "category": "security", "line_range": [12, 12]}
+      ]
+    },
+    {
+      "id": "security_issues/info_leak",
+      "file": "test_cases/security_issues/info_leak.py",
+      "expected_findings": [
+        {"description": "Traceback leaked to client", "severity": "high", "category": "security", "line_range": [7, 7]},
+        {"description": "Debug endpoint leaks env vars and internals", "severity": "critical", "category": "security", "line_range": [10, 16]},
+        {"description": "Sensitive headers logged", "severity": "medium", "category": "security", "line_range": [19, 19]}
+      ]
+    },
+    {
+      "id": "security_issues/template_injection",
+      "file": "test_cases/security_issues/template_injection.py",
+      "expected_findings": [
+        {"description": "Format string injection via .format()", "severity": "high", "category": "security", "line_range": [6, 6]},
+        {"description": "eval() with user input", "severity": "critical", "category": "security", "line_range": [9, 9]},
+        {"description": "Arbitrary module import via __import__", "severity": "high", "category": "security", "line_range": [12, 12]},
+        {"description": "exec() with user-controlled template", "severity": "critical", "category": "security", "line_range": [16, 16]}
+      ]
+    },
+    {
+      "id": "error_handling/swallowed_exceptions",
+      "file": "test_cases/error_handling/swallowed_exceptions.py",
+      "expected_findings": [
+        {"description": "Bare except with pass in parse_config", "severity": "high", "category": "error_handling", "line_range": [5, 6]},
+        {"description": "Broad except returning None in connect_db", "severity": "medium", "category": "error_handling", "line_range": [11, 12]},
+        {"description": "Generic error message in fetch_data", "severity": "medium", "category": "error_handling", "line_range": [17, 19]}
+      ]
+    },
+    {
+      "id": "error_handling/resource_leaks",
+      "file": "test_cases/error_handling/resource_leaks.py",
+      "expected_findings": [
+        {"description": "File opened without context manager", "severity": "medium", "category": "error_handling", "line_range": [2, 2]},
+        {"description": "Multiple file handles accumulated, not closed on error", "severity": "high", "category": "error_handling", "line_range": [8, 11]},
+        {"description": "Socket not closed on error", "severity": "high", "category": "error_handling", "line_range": [16, 21]},
+        {"description": "Connection pool has no release mechanism", "severity": "medium", "category": "error_handling", "line_range": [25, 28]}
+      ]
+    },
+    {
+      "id": "error_handling/wrong_exception_type",
+      "file": "test_cases/error_handling/wrong_exception_type.py",
+      "expected_findings": [
+        {"description": "Catching ValueError instead of KeyError", "severity": "high", "category": "error_handling", "line_range": [4, 4]},
+        {"description": "Catching TypeError instead of ValueError for int()", "severity": "high", "category": "error_handling", "line_range": [10, 10]},
+        {"description": "Catching ValueError for ZeroDivisionError", "severity": "high", "category": "error_handling", "line_range": [20, 20]}
+      ]
+    },
+    {
+      "id": "error_handling/return_in_finally",
+      "file": "test_cases/error_handling/return_in_finally.py",
+      "expected_findings": [
+        {"description": "return in finally overrides return and raise in get_value", "severity": "high", "category": "error_handling", "line_range": [6, 7]},
+        {"description": "return in finally swallows RuntimeError in process_with_cleanup", "severity": "high", "category": "error_handling", "line_range": [14, 15]},
+        {"description": "return in finally hides ZeroDivisionError in risky_operation", "severity": "high", "category": "error_handling", "line_range": [20, 20]}
+      ]
+    },
+    {
+      "id": "error_handling/missing_error_handling",
+      "file": "test_cases/error_handling/missing_error_handling.py",
+      "expected_findings": [
+        {"description": "FileNotFoundError and JSONDecodeError not handled in load_user_config", "severity": "medium", "category": "error_handling", "line_range": [5, 7]},
+        {"description": "KeyError and ValueError not handled in get_env_int", "severity": "medium", "category": "error_handling", "line_range": [9, 10]},
+        {"description": "Multiple KeyError possibilities in process_api_response", "severity": "medium", "category": "error_handling", "line_range": [12, 17]},
+        {"description": "IndexError and ValueError in read_csv_row", "severity": "medium", "category": "error_handling", "line_range": [19, 24]}
+      ]
+    },
+    {
+      "id": "error_handling/exception_antipatterns",
+      "file": "test_cases/error_handling/exception_antipatterns.py",
+      "expected_findings": [
+        {"description": "Raising generic Exception instead of specific type", "severity": "medium", "category": "error_handling", "line_range": [5, 6]},
+        {"description": "Catching own exception is a logic error", "severity": "medium", "category": "logic_bug", "line_range": [10, 13]},
+        {"description": "Re-raise loses original traceback and type", "severity": "high", "category": "error_handling", "line_range": [19, 20]},
+        {"description": "Swallowed exception leads to step2 running with bad state", "severity": "high", "category": "error_handling", "line_range": [23, 27]}
+      ]
+    },
+    {
+      "id": "error_handling/async_error_handling",
+      "file": "test_cases/error_handling/async_error_handling.py",
+      "expected_findings": [
+        {"description": "asyncio.gather without return_exceptions", "severity": "medium", "category": "error_handling", "line_range": [5, 6]},
+        {"description": "Unhandled task exception in fire_and_forget", "severity": "high", "category": "error_handling", "line_range": [12, 12]},
+        {"description": "Stream abandoned without cleanup", "severity": "medium", "category": "error_handling", "line_range": [14, 16]},
+        {"description": "Resource not cleaned up after timeout", "severity": "medium", "category": "error_handling", "line_range": [22, 24]}
+      ]
+    },
+    {
+      "id": "error_handling/context_manager_bugs",
+      "file": "test_cases/error_handling/context_manager_bugs.py",
+      "expected_findings": [
+        {"description": "__exit__ returns True, suppressing all exceptions", "severity": "high", "category": "error_handling", "line_range": [9, 10]},
+        {"description": "File opened in __init__ not __enter__", "severity": "medium", "category": "error_handling", "line_range": [3, 3]},
+        {"description": "disconnect() may mask original exception", "severity": "medium", "category": "error_handling", "line_range": [21, 22]},
+        {"description": "Nested contexts leak if second open fails", "severity": "high", "category": "error_handling", "line_range": [31, 32]}
+      ]
+    },
+    {
+      "id": "concurrency/race_conditions",
+      "file": "test_cases/concurrency/race_conditions.py",
+      "expected_findings": [
+        {"description": "Non-atomic counter increment", "severity": "high", "category": "concurrency", "line_range": [6, 7]},
+        {"description": "Unsynchronized BankAccount transfer", "severity": "critical", "category": "concurrency", "line_range": [12, 14]},
+        {"description": "Check-then-act race in LazyCache", "severity": "high", "category": "concurrency", "line_range": [19, 20]}
+      ]
+    },
+    {
+      "id": "concurrency/deadlocks",
+      "file": "test_cases/concurrency/deadlocks.py",
+      "expected_findings": [
+        {"description": "Inconsistent lock ordering between worker_1 and worker_2", "severity": "critical", "category": "concurrency", "line_range": [6, 14]},
+        {"description": "Deadlock in Account.transfer_to with reversed calls", "severity": "critical", "category": "concurrency", "line_range": [21, 24]}
+      ]
+    },
+    {
+      "id": "concurrency/thread_unsafe",
+      "file": "test_cases/concurrency/thread_unsafe.py",
+      "expected_findings": [
+        {"description": "Thread-unsafe ConnectionPool check-then-act", "severity": "high", "category": "concurrency", "line_range": [8, 10]},
+        {"description": "Thread-unsafe shared_list operations", "severity": "high", "category": "concurrency", "line_range": [19, 24]}
+      ]
+    },
+    {
+      "id": "concurrency/async_bugs",
+      "file": "test_cases/concurrency/async_bugs.py",
+      "expected_findings": [
+        {"description": "Sequential awaits instead of gather", "severity": "medium", "category": "performance", "line_range": [4, 7]},
+        {"description": "Lost update in update_state due to yield", "severity": "high", "category": "concurrency", "line_range": [14, 16]},
+        {"description": "Task never cancelled after timeout", "severity": "high", "category": "concurrency", "line_range": [18, 22]},
+        {"description": "Blocking call in async context", "severity": "high", "category": "concurrency", "line_range": [28, 29]}
+      ]
+    },
+    {
+      "id": "concurrency/shared_state",
+      "file": "test_cases/concurrency/shared_state.py",
+      "expected_findings": [
+        {"description": "Class-level mutable state without synchronization", "severity": "high", "category": "concurrency", "line_range": [4, 10]},
+        {"description": "Global request_count race condition", "severity": "high", "category": "concurrency", "line_range": [14, 15]},
+        {"description": "UnsafeIterator check-then-act", "severity": "medium", "category": "concurrency", "line_range": [27, 30]}
+      ]
+    },
+    {
+      "id": "concurrency/executor_bugs",
+      "file": "test_cases/concurrency/executor_bugs.py",
+      "expected_findings": [
+        {"description": "Thread-local data may have stale values", "severity": "medium", "category": "concurrency", "line_range": [6, 7]},
+        {"description": "No exception handling on future.result()", "severity": "medium", "category": "error_handling", "line_range": [13, 14]},
+        {"description": "Executor never shut down in fire_and_forget", "severity": "high", "category": "concurrency", "line_range": [18, 18]},
+        {"description": "Interleaved file writes from thread pool", "severity": "high", "category": "concurrency", "line_range": [22, 23]}
+      ]
+    },
+    {
+      "id": "concurrency/signal_bugs",
+      "file": "test_cases/concurrency/signal_bugs.py",
+      "expected_findings": [
+        {"description": "shutdown_flag not thread-safe", "severity": "medium", "category": "concurrency", "line_range": [6, 7]},
+        {"description": "Inconsistent lock usage in GracefulShutdown", "severity": "medium", "category": "concurrency", "line_range": [17, 18]}
+      ]
+    },
+    {
+      "id": "concurrency/queue_bugs",
+      "file": "test_cases/concurrency/queue_bugs.py",
+      "expected_findings": [
+        {"description": "No sentinel value, consumer blocks forever", "severity": "high", "category": "concurrency", "line_range": [8, 12]},
+        {"description": "Consumer thread never joined", "severity": "medium", "category": "concurrency", "line_range": [16, 16]},
+        {"description": "Unbounded queue can cause OOM", "severity": "medium", "category": "performance", "line_range": [21, 21]}
+      ]
+    }
+  ]
+}

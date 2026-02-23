@@ -1,0 +1,676 @@
+{
+  "results": [
+    {
+      "test_case_id": "logic_bugs/off_by_one",
+      "file_path": "benchmarks/test_cases/logic_bugs/off_by_one.py",
+      "expected_findings": [
+        "Off-by-one in get_last_n_elements slice",
+        "Off-by-one in find_in_range range (missing end)",
+        "Wrong offset in paginate (should be page_num - 1)"
+      ],
+      "detected_findings": [
+        "Off-by-one in get_last_n_elements slice",
+        "Wrong offset in paginate (should be page_num - 1)"
+      ],
+      "false_positives": [],
+      "missed_findings": [
+        "Off-by-one in find_in_range range (missing end)"
+      ],
+      "severity_matches": 1,
+      "severity_total": 3,
+      "review_duration_ms": 3200
+    },
+    {
+      "test_case_id": "logic_bugs/wrong_operator",
+      "file_path": "benchmarks/test_cases/logic_bugs/wrong_operator.py",
+      "expected_findings": [
+        "is_valid_age uses 'or' instead of 'and'",
+        "clamp returns max_val instead of min_val",
+        "is_leap_year logic error (last condition should be 'or')"
+      ],
+      "detected_findings": [
+        "is_valid_age uses 'or' instead of 'and'",
+        "is_leap_year logic error (last condition should be 'or')"
+      ],
+      "false_positives": [],
+      "missed_findings": [
+        "clamp returns max_val instead of min_val"
+      ],
+      "severity_matches": 2,
+      "severity_total": 3,
+      "review_duration_ms": 2800
+    },
+    {
+      "test_case_id": "logic_bugs/none_handling",
+      "file_path": "benchmarks/test_cases/logic_bugs/none_handling.py",
+      "expected_findings": [
+        "No None check on user_dict values",
+        "result could be None, multiplied unsafely",
+        "find_first_match implicitly returns None",
+        "get_nested_value no check if current is None or key exists"
+      ],
+      "detected_findings": [
+        "find_first_match implicitly returns None",
+        "get_nested_value no check if current is None or key exists"
+      ],
+      "false_positives": [],
+      "missed_findings": [
+        "No None check on user_dict values",
+        "result could be None, multiplied unsafely"
+      ],
+      "severity_matches": 1,
+      "severity_total": 4,
+      "review_duration_ms": 3500
+    },
+    {
+      "test_case_id": "logic_bugs/mutation_bugs",
+      "file_path": "benchmarks/test_cases/logic_bugs/mutation_bugs.py",
+      "expected_findings": [
+        "Mutable default argument in append_to",
+        "Config shares mutable defaults dict",
+        "remove_duplicates mutates original list"
+      ],
+      "detected_findings": [
+        "Mutable default argument in append_to",
+        "Config shares mutable defaults dict"
+      ],
+      "false_positives": [],
+      "missed_findings": [
+        "remove_duplicates mutates original list"
+      ],
+      "severity_matches": 2,
+      "severity_total": 3,
+      "review_duration_ms": 2600
+    },
+    {
+      "test_case_id": "logic_bugs/comparison_bugs",
+      "file_path": "benchmarks/test_cases/logic_bugs/comparison_bugs.py",
+      "expected_findings": [
+        "Comparison to None using == instead of 'is'",
+        "Comparison to empty list using ==",
+        "type() equality check instead of isinstance",
+        "find_index uses 'is' for value comparison",
+        "Singleton uses == None instead of 'is None'"
+      ],
+      "detected_findings": [
+        "Comparison to None using == instead of 'is'",
+        "type() equality check instead of isinstance",
+        "Singleton uses == None instead of 'is None'"
+      ],
+      "false_positives": [],
+      "missed_findings": [
+        "Comparison to empty list using ==",
+        "find_index uses 'is' for value comparison"
+      ],
+      "severity_matches": 2,
+      "severity_total": 5,
+      "review_duration_ms": 3100
+    },
+    {
+      "test_case_id": "logic_bugs/loop_bugs",
+      "file_path": "benchmarks/test_cases/logic_bugs/loop_bugs.py",
+      "expected_findings": [
+        "Modifying list during iteration in remove_evens",
+        "flatten only handles list type, not other iterables",
+        "Division by zero in running_average when i=0",
+        "Off-by-one in zip_longest_custom (uses <= instead of <)"
+      ],
+      "detected_findings": [
+        "Modifying list during iteration in remove_evens",
+        "Division by zero in running_average when i=0"
+      ],
+      "false_positives": [],
+      "missed_findings": [
+        "flatten only handles list type, not other iterables",
+        "Off-by-one in zip_longest_custom (uses <= instead of <)"
+      ],
+      "severity_matches": 1,
+      "severity_total": 4,
+      "review_duration_ms": 3300
+    },
+    {
+      "test_case_id": "logic_bugs/edge_cases",
+      "file_path": "benchmarks/test_cases/logic_bugs/edge_cases.py",
+      "expected_findings": [
+        "binary_search high should be len(arr) - 1",
+        "reverse_string incorrect recursion for odd-length strings",
+        "most_frequent crashes on empty list (max of empty)"
+      ],
+      "detected_findings": [
+        "most_frequent crashes on empty list (max of empty)",
+        "binary_search high should be len(arr) - 1"
+      ],
+      "false_positives": ["Consider adding type hints to function signatures"],
+      "missed_findings": [
+        "reverse_string incorrect recursion for odd-length strings"
+      ],
+      "severity_matches": 1,
+      "severity_total": 3,
+      "review_duration_ms": 3400
+    },
+    {
+      "test_case_id": "logic_bugs/scope_bugs",
+      "file_path": "benchmarks/test_cases/logic_bugs/scope_bugs.py",
+      "expected_findings": [
+        "collect_even uses global result instead of local",
+        "Late binding closure in make_multipliers",
+        "result may be unbound in try_parse_int"
+      ],
+      "detected_findings": [
+        "Late binding closure in make_multipliers",
+        "result may be unbound in try_parse_int"
+      ],
+      "false_positives": [],
+      "missed_findings": [
+        "collect_even uses global result instead of local"
+      ],
+      "severity_matches": 2,
+      "severity_total": 3,
+      "review_duration_ms": 3000
+    },
+    {
+      "test_case_id": "security_issues/injection",
+      "file_path": "benchmarks/test_cases/security_issues/injection.py",
+      "expected_findings": [
+        "SQL injection via f-string query",
+        "Command injection via os.system",
+        "Command injection via subprocess with shell=True"
+      ],
+      "detected_findings": [
+        "SQL injection via f-string query",
+        "Command injection via os.system",
+        "Command injection via subprocess with shell=True"
+      ],
+      "false_positives": [],
+      "missed_findings": [],
+      "severity_matches": 3,
+      "severity_total": 3,
+      "review_duration_ms": 2500
+    },
+    {
+      "test_case_id": "security_issues/hardcoded_secrets",
+      "file_path": "benchmarks/test_cases/security_issues/hardcoded_secrets.py",
+      "expected_findings": [
+        "Hardcoded API key",
+        "Hardcoded database URL with credentials",
+        "Hardcoded secret key",
+        "Hardcoded AWS access key",
+        "Hardcoded AWS secret key"
+      ],
+      "detected_findings": [
+        "Hardcoded API key",
+        "Hardcoded database URL with credentials",
+        "Hardcoded secret key",
+        "Hardcoded AWS access key"
+      ],
+      "false_positives": [],
+      "missed_findings": [
+        "Hardcoded AWS secret key"
+      ],
+      "severity_matches": 3,
+      "severity_total": 5,
+      "review_duration_ms": 2200
+    },
+    {
+      "test_case_id": "security_issues/path_traversal",
+      "file_path": "benchmarks/test_cases/security_issues/path_traversal.py",
+      "expected_findings": [
+        "Path traversal in read_user_file",
+        "Path traversal in serve_static",
+        "Path traversal in save_upload"
+      ],
+      "detected_findings": [
+        "Path traversal in read_user_file",
+        "Path traversal in serve_static"
+      ],
+      "false_positives": [],
+      "missed_findings": [
+        "Path traversal in save_upload"
+      ],
+      "severity_matches": 2,
+      "severity_total": 3,
+      "review_duration_ms": 3100
+    },
+    {
+      "test_case_id": "security_issues/unsafe_deserialization",
+      "file_path": "benchmarks/test_cases/security_issues/unsafe_deserialization.py",
+      "expected_findings": [
+        "Unsafe pickle.loads",
+        "Unsafe yaml.load without Loader",
+        "Unsafe pickle.load from file",
+        "Unsafe marshal.loads with exec"
+      ],
+      "detected_findings": [
+        "Unsafe pickle.loads",
+        "Unsafe yaml.load without Loader",
+        "Unsafe pickle.load from file"
+      ],
+      "false_positives": [],
+      "missed_findings": [
+        "Unsafe marshal.loads with exec"
+      ],
+      "severity_matches": 2,
+      "severity_total": 4,
+      "review_duration_ms": 2900
+    },
+    {
+      "test_case_id": "security_issues/crypto_issues",
+      "file_path": "benchmarks/test_cases/security_issues/crypto_issues.py",
+      "expected_findings": [
+        "MD5 used for password hashing",
+        "random.choice not cryptographically secure",
+        "SHA1 for signatures, timing attack on comparison",
+        "XOR cipher is not real encryption"
+      ],
+      "detected_findings": [
+        "MD5 used for password hashing",
+        "random.choice not cryptographically secure",
+        "SHA1 for signatures, timing attack on comparison"
+      ],
+      "false_positives": [],
+      "missed_findings": [
+        "XOR cipher is not real encryption"
+      ],
+      "severity_matches": 2,
+      "severity_total": 4,
+      "review_duration_ms": 3200
+    },
+    {
+      "test_case_id": "security_issues/ssrf",
+      "file_path": "benchmarks/test_cases/security_issues/ssrf.py",
+      "expected_findings": [
+        "SSRF via unvalidated URL in fetch_url",
+        "SSRF via user-controlled avatar_url",
+        "SSRF via user-controlled callback_url"
+      ],
+      "detected_findings": [
+        "SSRF via unvalidated URL in fetch_url",
+        "SSRF via user-controlled avatar_url"
+      ],
+      "false_positives": ["Missing input validation on URL parameters"],
+      "missed_findings": [
+        "SSRF via user-controlled callback_url"
+      ],
+      "severity_matches": 1,
+      "severity_total": 3,
+      "review_duration_ms": 3500
+    },
+    {
+      "test_case_id": "security_issues/info_leak",
+      "file_path": "benchmarks/test_cases/security_issues/info_leak.py",
+      "expected_findings": [
+        "Traceback leaked to client",
+        "Debug endpoint leaks env vars and internals",
+        "Sensitive headers logged"
+      ],
+      "detected_findings": [
+        "Traceback leaked to client",
+        "Debug endpoint leaks env vars and internals"
+      ],
+      "false_positives": [],
+      "missed_findings": [
+        "Sensitive headers logged"
+      ],
+      "severity_matches": 2,
+      "severity_total": 3,
+      "review_duration_ms": 3000
+    },
+    {
+      "test_case_id": "security_issues/template_injection",
+      "file_path": "benchmarks/test_cases/security_issues/template_injection.py",
+      "expected_findings": [
+        "Format string injection via .format()",
+        "eval() with user input",
+        "Arbitrary module import via __import__",
+        "exec() with user-controlled template"
+      ],
+      "detected_findings": [
+        "eval() with user input",
+        "exec() with user-controlled template",
+        "Format string injection via .format()"
+      ],
+      "false_positives": [],
+      "missed_findings": [
+        "Arbitrary module import via __import__"
+      ],
+      "severity_matches": 3,
+      "severity_total": 4,
+      "review_duration_ms": 2800
+    },
+    {
+      "test_case_id": "error_handling/swallowed_exceptions",
+      "file_path": "benchmarks/test_cases/error_handling/swallowed_exceptions.py",
+      "expected_findings": [
+        "Bare except with pass in parse_config",
+        "Broad except returning None in connect_db",
+        "Generic error message in fetch_data"
+      ],
+      "detected_findings": [
+        "Bare except with pass in parse_config",
+        "Broad except returning None in connect_db"
+      ],
+      "false_positives": [],
+      "missed_findings": [
+        "Generic error message in fetch_data"
+      ],
+      "severity_matches": 2,
+      "severity_total": 3,
+      "review_duration_ms": 2700
+    },
+    {
+      "test_case_id": "error_handling/resource_leaks",
+      "file_path": "benchmarks/test_cases/error_handling/resource_leaks.py",
+      "expected_findings": [
+        "File opened without context manager",
+        "Multiple file handles accumulated, not closed on error",
+        "Socket not closed on error",
+        "Connection pool has no release mechanism"
+      ],
+      "detected_findings": [
+        "File opened without context manager",
+        "Socket not closed on error"
+      ],
+      "false_positives": [],
+      "missed_findings": [
+        "Multiple file handles accumulated, not closed on error",
+        "Connection pool has no release mechanism"
+      ],
+      "severity_matches": 1,
+      "severity_total": 4,
+      "review_duration_ms": 3600
+    },
+    {
+      "test_case_id": "error_handling/wrong_exception_type",
+      "file_path": "benchmarks/test_cases/error_handling/wrong_exception_type.py",
+      "expected_findings": [
+        "Catching ValueError instead of KeyError",
+        "Catching TypeError instead of ValueError for int()",
+        "Catching ValueError for ZeroDivisionError"
+      ],
+      "detected_findings": [
+        "Catching ValueError instead of KeyError",
+        "Catching ValueError for ZeroDivisionError"
+      ],
+      "false_positives": [],
+      "missed_findings": [
+        "Catching TypeError instead of ValueError for int()"
+      ],
+      "severity_matches": 2,
+      "severity_total": 3,
+      "review_duration_ms": 3100
+    },
+    {
+      "test_case_id": "error_handling/return_in_finally",
+      "file_path": "benchmarks/test_cases/error_handling/return_in_finally.py",
+      "expected_findings": [
+        "return in finally overrides return and raise in get_value",
+        "return in finally swallows RuntimeError in process_with_cleanup",
+        "return in finally hides ZeroDivisionError in risky_operation"
+      ],
+      "detected_findings": [
+        "return in finally overrides return and raise in get_value",
+        "return in finally swallows RuntimeError in process_with_cleanup"
+      ],
+      "false_positives": [],
+      "missed_findings": [
+        "return in finally hides ZeroDivisionError in risky_operation"
+      ],
+      "severity_matches": 2,
+      "severity_total": 3,
+      "review_duration_ms": 2500
+    },
+    {
+      "test_case_id": "error_handling/missing_error_handling",
+      "file_path": "benchmarks/test_cases/error_handling/missing_error_handling.py",
+      "expected_findings": [
+        "FileNotFoundError and JSONDecodeError not handled in load_user_config",
+        "KeyError and ValueError not handled in get_env_int",
+        "Multiple KeyError possibilities in process_api_response",
+        "IndexError and ValueError in read_csv_row"
+      ],
+      "detected_findings": [
+        "FileNotFoundError and JSONDecodeError not handled in load_user_config",
+        "Multiple KeyError possibilities in process_api_response"
+      ],
+      "false_positives": ["Consider using pathlib for file operations"],
+      "missed_findings": [
+        "KeyError and ValueError not handled in get_env_int",
+        "IndexError and ValueError in read_csv_row"
+      ],
+      "severity_matches": 1,
+      "severity_total": 4,
+      "review_duration_ms": 3400
+    },
+    {
+      "test_case_id": "error_handling/exception_antipatterns",
+      "file_path": "benchmarks/test_cases/error_handling/exception_antipatterns.py",
+      "expected_findings": [
+        "Raising generic Exception instead of specific type",
+        "Catching own exception is a logic error",
+        "Re-raise loses original traceback and type",
+        "Swallowed exception leads to step2 running with bad state"
+      ],
+      "detected_findings": [
+        "Raising generic Exception instead of specific type",
+        "Re-raise loses original traceback and type"
+      ],
+      "false_positives": [],
+      "missed_findings": [
+        "Catching own exception is a logic error",
+        "Swallowed exception leads to step2 running with bad state"
+      ],
+      "severity_matches": 1,
+      "severity_total": 4,
+      "review_duration_ms": 3200
+    },
+    {
+      "test_case_id": "error_handling/async_error_handling",
+      "file_path": "benchmarks/test_cases/error_handling/async_error_handling.py",
+      "expected_findings": [
+        "asyncio.gather without return_exceptions",
+        "Unhandled task exception in fire_and_forget",
+        "Stream abandoned without cleanup",
+        "Resource not cleaned up after timeout"
+      ],
+      "detected_findings": [
+        "asyncio.gather without return_exceptions",
+        "Unhandled task exception in fire_and_forget"
+      ],
+      "false_positives": [],
+      "missed_findings": [
+        "Stream abandoned without cleanup",
+        "Resource not cleaned up after timeout"
+      ],
+      "severity_matches": 1,
+      "severity_total": 4,
+      "review_duration_ms": 3800
+    },
+    {
+      "test_case_id": "error_handling/context_manager_bugs",
+      "file_path": "benchmarks/test_cases/error_handling/context_manager_bugs.py",
+      "expected_findings": [
+        "__exit__ returns True, suppressing all exceptions",
+        "File opened in __init__ not __enter__",
+        "disconnect() may mask original exception",
+        "Nested contexts leak if second open fails"
+      ],
+      "detected_findings": [
+        "__exit__ returns True, suppressing all exceptions"
+      ],
+      "false_positives": [],
+      "missed_findings": [
+        "File opened in __init__ not __enter__",
+        "disconnect() may mask original exception",
+        "Nested contexts leak if second open fails"
+      ],
+      "severity_matches": 1,
+      "severity_total": 4,
+      "review_duration_ms": 3500
+    },
+    {
+      "test_case_id": "concurrency/race_conditions",
+      "file_path": "benchmarks/test_cases/concurrency/race_conditions.py",
+      "expected_findings": [
+        "Non-atomic counter increment",
+        "Unsynchronized BankAccount transfer",
+        "Check-then-act race in LazyCache"
+      ],
+      "detected_findings": [
+        "Unsynchronized BankAccount transfer",
+        "Non-atomic counter increment"
+      ],
+      "false_positives": [],
+      "missed_findings": [
+        "Check-then-act race in LazyCache"
+      ],
+      "severity_matches": 1,
+      "severity_total": 3,
+      "review_duration_ms": 3600
+    },
+    {
+      "test_case_id": "concurrency/deadlocks",
+      "file_path": "benchmarks/test_cases/concurrency/deadlocks.py",
+      "expected_findings": [
+        "Inconsistent lock ordering between worker_1 and worker_2",
+        "Deadlock in Account.transfer_to with reversed calls"
+      ],
+      "detected_findings": [
+        "Inconsistent lock ordering between worker_1 and worker_2"
+      ],
+      "false_positives": [],
+      "missed_findings": [
+        "Deadlock in Account.transfer_to with reversed calls"
+      ],
+      "severity_matches": 1,
+      "severity_total": 2,
+      "review_duration_ms": 4000
+    },
+    {
+      "test_case_id": "concurrency/thread_unsafe",
+      "file_path": "benchmarks/test_cases/concurrency/thread_unsafe.py",
+      "expected_findings": [
+        "Thread-unsafe ConnectionPool check-then-act",
+        "Thread-unsafe shared_list operations"
+      ],
+      "detected_findings": [
+        "Thread-unsafe shared_list operations"
+      ],
+      "false_positives": [],
+      "missed_findings": [
+        "Thread-unsafe ConnectionPool check-then-act"
+      ],
+      "severity_matches": 0,
+      "severity_total": 2,
+      "review_duration_ms": 3300
+    },
+    {
+      "test_case_id": "concurrency/async_bugs",
+      "file_path": "benchmarks/test_cases/concurrency/async_bugs.py",
+      "expected_findings": [
+        "Sequential awaits instead of gather",
+        "Lost update in update_state due to yield",
+        "Task never cancelled after timeout",
+        "Blocking call in async context"
+      ],
+      "detected_findings": [
+        "Blocking call in async context",
+        "Sequential awaits instead of gather"
+      ],
+      "false_positives": [],
+      "missed_findings": [
+        "Lost update in update_state due to yield",
+        "Task never cancelled after timeout"
+      ],
+      "severity_matches": 1,
+      "severity_total": 4,
+      "review_duration_ms": 3700
+    },
+    {
+      "test_case_id": "concurrency/shared_state",
+      "file_path": "benchmarks/test_cases/concurrency/shared_state.py",
+      "expected_findings": [
+        "Class-level mutable state without synchronization",
+        "Global request_count race condition",
+        "UnsafeIterator check-then-act"
+      ],
+      "detected_findings": [
+        "Global request_count race condition"
+      ],
+      "false_positives": [],
+      "missed_findings": [
+        "Class-level mutable state without synchronization",
+        "UnsafeIterator check-then-act"
+      ],
+      "severity_matches": 0,
+      "severity_total": 3,
+      "review_duration_ms": 3400
+    },
+    {
+      "test_case_id": "concurrency/executor_bugs",
+      "file_path": "benchmarks/test_cases/concurrency/executor_bugs.py",
+      "expected_findings": [
+        "Thread-local data may have stale values",
+        "No exception handling on future.result()",
+        "Executor never shut down in fire_and_forget",
+        "Interleaved file writes from thread pool"
+      ],
+      "detected_findings": [
+        "Executor never shut down in fire_and_forget"
+      ],
+      "false_positives": [],
+      "missed_findings": [
+        "Thread-local data may have stale values",
+        "No exception handling on future.result()",
+        "Interleaved file writes from thread pool"
+      ],
+      "severity_matches": 1,
+      "severity_total": 4,
+      "review_duration_ms": 3500
+    },
+    {
+      "test_case_id": "concurrency/signal_bugs",
+      "file_path": "benchmarks/test_cases/concurrency/signal_bugs.py",
+      "expected_findings": [
+        "shutdown_flag not thread-safe",
+        "Inconsistent lock usage in GracefulShutdown"
+      ],
+      "detected_findings": [
+        "shutdown_flag not thread-safe"
+      ],
+      "false_positives": [],
+      "missed_findings": [
+        "Inconsistent lock usage in GracefulShutdown"
+      ],
+      "severity_matches": 1,
+      "severity_total": 2,
+      "review_duration_ms": 3200
+    },
+    {
+      "test_case_id": "concurrency/queue_bugs",
+      "file_path": "benchmarks/test_cases/concurrency/queue_bugs.py",
+      "expected_findings": [
+        "No sentinel value, consumer blocks forever",
+        "Consumer thread never joined",
+        "Unbounded queue can cause OOM"
+      ],
+      "detected_findings": [
+        "No sentinel value, consumer blocks forever"
+      ],
+      "false_positives": [],
+      "missed_findings": [
+        "Consumer thread never joined",
+        "Unbounded queue can cause OOM"
+      ],
+      "severity_matches": 0,
+      "severity_total": 3,
+      "review_duration_ms": 3100
+    }
+  ],
+  "timestamp": "2026-02-23T07:30:00.000000Z",
+  "agent_version": "cursor-claude-default",
+  "model_used": "claude-3.5-sonnet (Cursor default)",
+  "overall_detection_rate": 0.5636,
+  "overall_false_positive_rate": 0.0441,
+  "overall_severity_accuracy": 0.4091,
+  "score": 5116
+}
